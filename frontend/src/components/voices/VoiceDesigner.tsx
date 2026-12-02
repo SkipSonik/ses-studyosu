@@ -6,7 +6,7 @@ import { followJob } from "../../lib/followJob";
 import { errorText } from "../../lib/voices";
 import { named } from "../../lib/a11y";
 import { useEscapeLayer } from "../../lib/escape";
-import { LANG_CHOICES } from "../speech/langs";
+import { defaultContentLang, LANG_CHOICES } from "../speech/langs";
 import { NO_ATTRS, VOICE_ATTRS, describe, type VoiceAttrs } from "../../lib/voiceAttributes";
 import Hint from "../Hint";
 
@@ -15,11 +15,11 @@ type Candidate = { k: number; seconds: number; seed: number };
 /** A voice from a description (Qwen3-TTS VoiceDesign): describe it, hear a few candidates of a sample text, keep the one
  * that fits as a library voice, the sample text becoming its reference transcript. */
 export default function VoiceDesigner({ onClose, onKept }: { onClose: () => void; onKept: (name: string) => void }) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const [description, setDescription] = useState("");
   const [attrs, setAttrs] = useState<VoiceAttrs>(NO_ATTRS);
   const [sample, setSample] = useState("");
-  const [lang, setLang] = useState("auto");
+  const [lang, setLang] = useState(() => defaultContentLang(i18n.language));
   const [count, setCount] = useState(3);
   const [batch, setBatch] = useState<{ id: string; candidates: Candidate[]; description: string; sample: string; lang: string } | null>(null);
   const [busy, setBusy] = useState(false);

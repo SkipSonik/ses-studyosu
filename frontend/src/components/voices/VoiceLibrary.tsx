@@ -1,11 +1,11 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Archive, Check, Cloud, FileAudio, FolderInput, Loader2, Mic, Package, Pause, Play, ScanText, Sparkles, Star, Wand2, X } from "lucide-react";
+import { Archive, Check, Cloud, FileAudio, FolderInput, GraduationCap, Loader2, Mic, Package, Pause, Play, ScanText, Sparkles, Star, Wand2, X } from "lucide-react";
 import { api, ApiError, slot, type Selection, type VoiceEntry } from "../../lib/api";
 import { askCloneTerms } from "../../lib/cloudConsent";
 import { named } from "../../lib/a11y";
 import { useEscapeLayer } from "../../lib/escape";
-import { openSettings } from "../../lib/settingsNav";
+import { openSettings, openTour } from "../../lib/settingsNav";
 import { SETTINGS_CHANGED, useChanged } from "../../lib/mcpBridge";
 import { errorText, langName, prettyVoice, useVoices, voiceLabel } from "../../lib/voices";
 import { applyVoiceFilter, NO_FILTER, type VoiceFacts, type VoiceFilter } from "../../lib/voiceFilter";
@@ -149,6 +149,7 @@ export default function VoiceLibrary({ onClose, onPick }: { onClose: () => void;
         <div className="flex items-center gap-3 px-5 py-3.5 border-b border-[var(--color-border)]">
           <h2 id="voices-title" className="font-semibold whitespace-nowrap">{t("voices.title")}</h2>
           <div className="ml-auto flex flex-wrap items-center justify-end gap-1.5">
+            <Tip text={t("tour.hint")}><button onClick={openTour} className={tool}><GraduationCap size={13} />{t("tour.open")}</button></Tip>
             <button onClick={() => setRecording(true)} className={tool}><Mic size={13} />{t("voices.record")}</button>
             <button onClick={() => fileInput.current?.click()} disabled={!!busy} className={tool}>{busy === "import" ? <Loader2 size={13} className="animate-spin" /> : <FileAudio size={13} />}{t("voices.importFiles")}</button>
             <Tip text={t("hint.voiceCatalog")}><button onClick={() => setCatalog(true)} className={tool}><Cloud size={13} />{t("voices.catalog")}</button></Tip>

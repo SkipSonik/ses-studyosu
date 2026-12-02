@@ -286,7 +286,7 @@
       "Speakers told apart in a recording",
       "Cloud voices and recognition through OpenRouter and Google",
       "An agent (MCP) drives the studio while you watch",
-      "Six interface languages"
+      "Seven interface languages"
     ],
     "sectionsTitle": "Sections",
     "sections": [
@@ -2596,5 +2596,100 @@
     "what_test": "microphone test",
     "off": "Turn the microphone off",
     "offHint": "Turn the microphone off. Only the person turns it on, with a button in the studio; with no studio window open it turns off by itself."
+  },
+  "turkish": {
+    "title": "Which models for Turkish",
+    "hint": "Voicing and cloning in Turkish depend on the engine. The list is read from the engines installed here; the grades come from the engines' own model cards, and none of them measures how pleasant its Turkish sounds.",
+    "asrTitle": "Recognition: the reference text and Listening",
+    "asrPoints": [
+      "Parakeet does not know Turkish. For Turkish recordings pick Nemotron 3.5 or CrisperWhisper.",
+      "With the language on Auto the studio finds the language and sends the recording to a recogniser that knows it.",
+      "Read the recognised text yourself: Turkish letters (ç, ğ, ı, İ, ö, ş, ü) and numbers are where recognisers slip."
+    ],
+    "compare": "Only your ear can say which Turkish sounds nicest: voice one Turkish paragraph with two engines and use “{{compare}}”.",
+    "fit_best": "advised for Turkish",
+    "fit_good": "speaks Turkish",
+    "fit_fast": "speaks Turkish, fast",
+    "fit_untested": "Turkish not confirmed — try it",
+    "fit_none": "does not speak Turkish",
+    "fit_cloud": "per cloud model",
+    "needsText": "its clone needs the reference's exact text",
+    "helpsText": "its clone is closer with the reference's text",
+    "noClone": "does not clone; voices of its own: {{n}}",
+    "why": {
+      "higgs": "Its model card lists Turkish among the languages it voices at production quality. Clones a voice and takes emotion and sound tags.",
+      "audio8": "A small, quick cloner. Turkish is on its list of 23 languages, but its card says quality varies by language: try it on your own voice.",
+      "supertonic": "Very fast, with ten ready voices. Turkish is on its list of 31 languages; it does not clone.",
+      "drama3": "A strong engine, but its card names no languages, so Turkish is not confirmed: try it on your own text before you rely on it.",
+      "qwen3-tts": "Speaks ten languages and Turkish is not one of them: pick another engine for Turkish."
+    }
+  },
+  "tour": {
+    "title": "Voice cloning tour",
+    "open": "Cloning tour",
+    "hint": "Seven steps to the best clone of a voice: a clean reference, its best piece, the exact text and an engine that speaks your language.",
+    "step": "Step {{n}} of {{total}}",
+    "back": "Back",
+    "next": "Next",
+    "done": "Done",
+    "close": "Close the tour",
+    "openVoices": "Open the voice library",
+    "openModels": "Open Models",
+    "consent": {
+      "title": "Clone a voice only with leave",
+      "points": [
+        "Clone your own voice or the voice of someone who agreed to it. Speech in a voice used without leave is easily taken for a fake.",
+        "Fill “{{consent}}” in the voice's card: “{{own}}” or “{{permitted}}”. It stays with the voice."
+      ]
+    },
+    "source": {
+      "title": "Record a clean reference",
+      "points": [
+        "A quiet room, one person, the microphone close to the mouth; no music, no echo, no other voices.",
+        "Read any text calmly for 10 to 20 seconds. The clone takes the pace, mood and accent of the reference, so read in the language the clone will speak, in the tone you want from it.",
+        "Already have a recording? Add a WAV, FLAC or MP3. Phone and heavily compressed recordings clone worse."
+      ]
+    },
+    "clean": {
+      "title": "Clean it, but not too hard",
+      "points": [
+        "Keep “{{clean}}” on in the library: the voice is separated from music and noise. The original is kept and can be brought back.",
+        "For a steady hiss or hum use “{{denoise}}” at the gentlest strength that does the job: the speech must stay alive.",
+        "A quiet reference gives quiet clones: “{{level}}” brings it to −20 LUFS."
+      ]
+    },
+    "piece": {
+      "title": "Pick the best piece",
+      "points": [
+        "An engine takes about 5 to 12 seconds of one person's clean speech. A longer reference does not clone better, and under 3 seconds the clone comes out rough.",
+        "Press “{{find}}”: the studio cuts the reference at pauses between words and rates each piece by length, noise, clipping and longest pause. Take the one marked “{{best}}”.",
+        "To choose the piece yourself, use “{{trim}}”."
+      ]
+    },
+    "text": {
+      "title": "Make the reference text exact",
+      "points": [
+        "Press “{{transcribe}}” and read the result against the recording, word for word.",
+        "Correct Turkish letters (ç, ğ, ı, İ, ö, ş, ü), numbers and abbreviations so the text says what is really said.",
+        "Audio8 and Drama 3 do not clone without the text; Higgs Audio v3 clones closer with it.",
+        "To recognise Turkish, pick Nemotron 3.5 or CrisperWhisper in Models: Parakeet does not know Turkish."
+      ]
+    },
+    "engine": {
+      "title": "Choose the engine for Turkish",
+      "points": [
+        "These are the engines of this computer, in the order to try them for Turkish. The grades come from the engines' model cards.",
+        "Qwen3-TTS does not speak Turkish and Supertonic does not clone, so a Turkish clone is Higgs Audio v3, Audio8 or Drama 3."
+      ]
+    },
+    "try": {
+      "title": "Test it and listen",
+      "points": [
+        "Create a project in Turkish and paste a paragraph with hard cases: ğ, ı, ş, a number, a date and a foreign name.",
+        "Voice one block with two engines using “{{compare}}”: the variants play unnamed, so you judge only the sound.",
+        "A word said wrong? Fix it in the pronunciation dictionary instead of rewriting the text.",
+        "Happy with it? Save the voice with its language, tags and consent. “{{rotate}}” makes takes vary more."
+      ]
+    }
   }
 }

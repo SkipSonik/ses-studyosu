@@ -1,10 +1,12 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Check, Copy, HelpCircle, Star, X } from "lucide-react";
+import { Check, Copy, GraduationCap, HelpCircle, Star, X } from "lucide-react";
 import { DONATE } from "../../lib/links";
 import { named } from "../../lib/a11y";
 import { useEscapeLayer } from "../../lib/escape";
+import { openTour } from "../../lib/settingsNav";
 import EngineTable from "./EngineTable";
+import TurkishEngines from "../tour/TurkishEngines";
 
 function HelpSection({ title, children }: { title: string; children: React.ReactNode }) {
   return (
@@ -46,6 +48,11 @@ export default function HelpModal({ onClose }: { onClose: () => void }) {
         </div>
         <p className="text-[13px] leading-relaxed text-[var(--color-muted)]">{t("help.intro")}</p>
 
+        <button onClick={() => { onClose(); openTour(); }} className="mt-4 w-full flex items-start gap-3 rounded-lg border border-[var(--color-border)] bg-[var(--color-surface-2)] px-3 py-2.5 text-left hover:border-[var(--color-accent)] transition-colors">
+          <GraduationCap size={18} className="mt-0.5 shrink-0 text-[var(--color-accent)]" />
+          <span><span className="block text-[13px] font-medium">{t("tour.title")}</span><span className="block text-[12px] leading-relaxed text-[var(--color-muted)]">{t("tour.hint")}</span></span>
+        </button>
+
         <HelpSection title={t("help.howTitle")}>
           <ol className="space-y-1.5">
             {how.map((s, i) => (
@@ -68,6 +75,16 @@ export default function HelpModal({ onClose }: { onClose: () => void }) {
         <HelpSection title={t("engineTable.title")}>
           <p className="text-[12px] leading-relaxed text-[var(--color-muted)] mb-2">{t("engineTable.hint")}</p>
           <EngineTable />
+        </HelpSection>
+
+        <HelpSection title={t("turkish.title")}>
+          <p className="text-[12px] leading-relaxed text-[var(--color-muted)] mb-2">{t("turkish.hint")}</p>
+          <TurkishEngines />
+          <p className="mt-2 text-[12px] leading-relaxed text-[var(--color-muted)]">{t("turkish.compare", { compare: t("ab.open") })}</p>
+          <p className="mt-2 text-[11px] uppercase tracking-[0.14em] text-[var(--color-muted)]">{t("turkish.asrTitle")}</p>
+          <ul className="mt-1 space-y-1">
+            {(t("turkish.asrPoints", { returnObjects: true }) as unknown as string[]).map((p, i) => <li key={i} className="text-[12px] leading-relaxed text-[var(--color-muted)]">· {p}</li>)}
+          </ul>
         </HelpSection>
 
         <HelpSection title={t("help.sectionsTitle")}>

@@ -4,6 +4,9 @@ name: Windows installer
 # Run it from Actions → "Windows installer" → Run workflow; the setup is the artifact.
 on:
   workflow_dispatch:
+  push:
+    branches: [turkce-arayuz]
+    paths: ['.github/workflows/build-windows-installer.yml']
 
 permissions:
   contents: read

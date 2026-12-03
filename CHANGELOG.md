@@ -12,6 +12,12 @@ release notes on GitHub are taken from the release's section.
 - **A guide to Turkish engines** (Help → Turkish voices and recognition; the voicing engine list in a project): engines are ordered by what their model cards say about Turkish — Higgs Audio v3 first, then Audio8, then Supertonic (fast, no cloning); Drama 3 is marked untested and Qwen3-TTS as not speaking Turkish. For recognition, Nemotron 3.5 is the advised model. How pleasant a voice sounds is not graded by any source, so the guide points to the blind engine comparison.
 - **A tour of cloning a voice** (Help → Tour, the Voices window, the command palette): seven steps — leave to clone, a clean source, cleaning, the best piece, the reference text, the engine for the language, and a check by ear — each with a button to the place in the app that does it.
 
+## 0.5.1 — 2026-11-19
+
+### Fixed
+
+- **ONNX Runtime downloads** now use the Speech Studio mirror because the upstream 1.28.2 URLs returned 404. Setup downloads the runtime automatically; no manual download is needed. The Windows CUDA archive was repacked from a verified installation and contains the same DLLs. Existing installations with the original archive or the official workaround do not need to download it again.
+
 ## 0.5.0 — 2026-11-10
 
 ### Added

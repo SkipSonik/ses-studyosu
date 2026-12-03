@@ -9,7 +9,7 @@ on:
     paths: ['.github/workflows/build-windows-installer.yml']
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   setup:
@@ -76,3 +76,13 @@ jobs:
           name: Speech-Studio-Turkce-setup
           path: "**/release/bundle/nsis/*.exe"
           if-no-files-found: error
+      - name: Publish the setup as a release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          f=$(ls target/release/bundle/nsis/*.exe desktop/src-tauri/target/release/bundle/nsis/*.exe 2>/dev/null | head -1)
+          [ -n "$f" ] || { echo "setup not found"; exit 1; }
+          gh release create "turkce-v0.5.0-${{ github.run_number }}" "$f" --prerelease \
+            --title "Speech Studio 0.5.0 — Türkçe (kurulum dosyası)" \
+            --notes "Türkçe arayüzlü, imzasız Windows kurulum dosyası. Otomatik güncelleme anahtarı özgün projeye aittir."

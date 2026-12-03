@@ -88,4 +88,3 @@ jobs:
           gh release create "turkce-v0.5.0-${{ github.run_number }}" "$f" --prerelease \
             --title "Speech Studio 0.5.0 — Türkçe (kurulum dosyası)" \
             --notes "Türkçe arayüzlü, imzasız Windows kurulum dosyası. Otomatik güncelleme anahtarı özgün projeye aittir."
-# rebuild: ONNX Runtime 1.28.3

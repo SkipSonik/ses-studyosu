@@ -2,6 +2,8 @@
 // (часть — блок раздела, к которому прокрутить, например "cloud:key").
 export const OPEN_SETTINGS_EVENT = "speech:open-settings";
 export const OPEN_HELP_EVENT = "speech:open-help";
+export const OPEN_TOUR_EVENT = "speech:open-tour";
+export const OPEN_VOICES_EVENT = "speech:open-voices";
 
 export const SETTINGS_SECTIONS = ["models", "cloud", "quality", "network", "interface", "voicegate", "agent", "api", "privacy", "about"] as const;
 export type SettingsSection = (typeof SETTINGS_SECTIONS)[number];
@@ -21,4 +23,12 @@ export function parseSettingsTarget(target: string | null | undefined, available
 
 export function openHelp(): void {
   window.dispatchEvent(new Event(OPEN_HELP_EVENT));
+}
+
+export function openTour(): void {
+  window.dispatchEvent(new Event(OPEN_TOUR_EVENT));
+}
+
+export function openVoices(): void {
+  window.dispatchEvent(new Event(OPEN_VOICES_EVENT));
 }

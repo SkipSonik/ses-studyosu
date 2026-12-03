@@ -18,7 +18,7 @@ export const ALLOW: Allow = {
  * Values that legitimately equal the English text: brands, units, abbreviations and words that are
  * spelled the same in the language. "*" applies to every language.
  */
-export const SAME_AS_EN: Record<"*" | "ru" | "zh" | "es" | "pt" | "fr", string[]> = {
+export const SAME_AS_EN: Record<"*" | "ru" | "zh" | "es" | "pt" | "fr" | "tr", string[]> = {
   "*": ["speech.ab", "voices.seconds", "prep.layer_ssml", "voices.attr_accentHint", "voices.variantBadge", "share.places.telegram", "share.places.x", "share.places.whatsapp", "share.places.reddit", "prefs.sections.api", "api.base", "api.logMs", "journal.line", "journal.quoted", "speech.takeWer", "modes.speech", "modes.listening", "modes.talk", "talk.title", "mic.what_live", "app.name", "asrVariant.int8", "asrVariant.fp32", "asrVariant.ultra", "asrVariant.ultraInt8", "jobs.atStage", "downloads.speed", "providers.localGemma", "providers.serverUrlPlaceholder", "url.qHeight", "url.tool.version", "dict.kind_regex", "book.minutes", "book.hours"],
   ru: [],
   zh: ["share.places.vk", "units.gb", "units.mb", "units.kb", "units.b"],
@@ -34,4 +34,5 @@ export const SAME_AS_EN: Record<"*" | "ru" | "zh" | "es" | "pt" | "fr", string[]
     "modes.label", "tags.style", "tags.amusement", "tags.confusion", "tags.surprise", "tags.pause", "jobs.kind.export", "speech.langAuto", "speech.pauseAuto", "speech.format", "voices.pause", "voices.age_senior", "voices.source", "voices.src_pack", "voices.photo", "voice.recordStop", "voice.g_female", "settings.vision",
     "settings.auto", "settings.sec", "history.ms", "help.sectionsTitle", "common.pause", "transport.pause", "transport.volume", "units.watt", "secrets.proxyTitle", "bridge.agent", "voiceGate.wakePhrase",
     ],
+  tr: ["settings.disk", "secrets.proxyTitle", "units.gb", "units.mb", "units.watt", "units.kb", "units.b", "cloud.beta", "hwPreset.gpu", "hwPreset.ram", "google.error", "google.provider_openrouter", "voices.snr", "speech.rateKhz", "speech.strictness_normal", "speech.qualityMode_normal", "speech.way_podcast", "tags.rate", "prosody.rate", "history.ms", "journal.kind.podcast", "journal.kind.model", "share.places.vk", "talk.widget"],
 };

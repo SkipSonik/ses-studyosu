@@ -7,18 +7,18 @@ import { errorText } from "../../lib/voices";
 import { named } from "../../lib/a11y";
 import { askDirector } from "../../lib/cloudConsent";
 import { useEscapeLayer } from "../../lib/escape";
-import { LANG_CHOICES } from "./langs";
+import { defaultContentLang, LANG_CHOICES } from "./langs";
 import Hint from "../Hint";
 
 const MAX_SPEAKERS = 6;
 
 /** The director model writes a podcast on a topic for named speakers with their manner; the script opens as a project. */
 export default function PodcastWriter({ onClose, onCreated }: { onClose: () => void; onCreated: (pid: string) => void }) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const [topic, setTopic] = useState("");
   const [speakers, setSpeakers] = useState([{ name: t("podcast.host"), manner: t("podcast.hostManner") }, { name: t("podcast.guest"), manner: t("podcast.guestManner") }]);
   const [minutes, setMinutes] = useState(3);
-  const [lang, setLang] = useState("auto");
+  const [lang, setLang] = useState(() => defaultContentLang(i18n.language));
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   useEscapeLayer(() => { if (!busy) onClose(); });

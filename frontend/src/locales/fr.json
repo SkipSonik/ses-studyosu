@@ -286,7 +286,7 @@
       "Locuteurs distingués dans un enregistrement",
       "Voix et reconnaissance dans le cloud via OpenRouter et Google",
       "Un agent (MCP) pilote le studio sous vos yeux",
-      "Six langues d'interface"
+      "Sept langues d'interface"
     ],
     "sectionsTitle": "Sections",
     "sections": [
@@ -2596,5 +2596,100 @@
     "what_test": "test du micro",
     "off": "Couper le micro",
     "offHint": "Couper le micro. Seule la personne l’allume, avec un bouton du studio ; sans fenêtre du studio ouverte, il se coupe tout seul."
+  },
+  "turkish": {
+    "title": "Quels modèles pour le turc",
+    "hint": "La voix et le clonage en turc dépendent du moteur. La liste est lue depuis les moteurs installés ici ; les notes viennent des fiches des modèles eux-mêmes, et aucune ne mesure si son turc sonne agréablement.",
+    "asrTitle": "Reconnaissance : le texte de référence et Listening",
+    "asrPoints": [
+      "Parakeet ne connaît pas le turc. Pour des enregistrements en turc, choisissez Nemotron 3.5 ou CrisperWhisper.",
+      "Avec la langue sur Auto, le studio détecte la langue et envoie l’enregistrement à un reconnaisseur qui la connaît.",
+      "Relisez vous-même le texte reconnu : les lettres turques (ç, ğ, ı, İ, ö, ş, ü) et les nombres sont là où les reconnaisseurs se trompent."
+    ],
+    "compare": "Seule votre oreille dira quel turc sonne le mieux : faites dire un même paragraphe turc par deux moteurs avec « {{compare}} ».",
+    "fit_best": "conseillé pour le turc",
+    "fit_good": "parle turc",
+    "fit_fast": "parle turc, rapide",
+    "fit_untested": "turc non confirmé : essayez",
+    "fit_none": "ne parle pas turc",
+    "fit_cloud": "selon le modèle cloud",
+    "needsText": "son clone exige le texte exact de la référence",
+    "helpsText": "son clone est plus proche avec le texte de la référence",
+    "noClone": "ne clone pas ; voix propres : {{n}}",
+    "why": {
+      "higgs": "Sa fiche range le turc parmi les langues qu’il dit en qualité production. Il clone une voix et accepte les balises d’émotion et de son.",
+      "audio8": "Un petit cloneur rapide. Le turc figure dans sa liste de 23 langues, mais sa fiche dit que la qualité varie selon la langue : essayez-le avec votre propre voix.",
+      "supertonic": "Très rapide, avec dix voix prêtes. Le turc figure dans sa liste de 31 langues ; il ne clone pas.",
+      "drama3": "Un moteur puissant, mais sa fiche ne nomme aucune langue : le turc n’est donc pas confirmé. Essayez-le sur votre propre texte avant de vous y fier.",
+      "qwen3-tts": "Parle dix langues, dont le turc ne fait pas partie : choisissez un autre moteur pour le turc."
+    }
+  },
+  "tour": {
+    "title": "Visite du clonage de voix",
+    "open": "Visite du clonage",
+    "hint": "Sept étapes vers le meilleur clone d’une voix : une référence propre, son meilleur extrait, le texte exact et un moteur qui parle votre langue.",
+    "step": "Étape {{n}} sur {{total}}",
+    "back": "Retour",
+    "next": "Suivant",
+    "done": "Terminé",
+    "close": "Fermer la visite",
+    "openVoices": "Ouvrir la bibliothèque de voix",
+    "openModels": "Ouvrir Modèles",
+    "consent": {
+      "title": "Ne clonez une voix qu’avec accord",
+      "points": [
+        "Clonez votre propre voix ou celle d’une personne qui y a consenti. Une parole prononcée avec une voix utilisée sans accord se prend facilement pour un faux.",
+        "Renseignez « {{consent}} » dans la fiche de la voix : « {{own}} » ou « {{permitted}} ». Cela reste avec la voix."
+      ]
+    },
+    "source": {
+      "title": "Enregistrez une référence propre",
+      "points": [
+        "Une pièce silencieuse, une seule personne, le micro près de la bouche ; ni musique, ni écho, ni autres voix.",
+        "Lisez calmement n’importe quel texte pendant 10 à 20 secondes. Le clone reprend le rythme, l’humeur et l’accent de la référence : lisez donc dans la langue que le clone parlera, sur le ton que vous attendez de lui.",
+        "Vous avez déjà un enregistrement ? Ajoutez un WAV, FLAC ou MP3. Les enregistrements téléphoniques ou très compressés clonent moins bien."
+      ]
+    },
+    "clean": {
+      "title": "Nettoyez, mais sans excès",
+      "points": [
+        "Laissez « {{clean}} » activé dans la bibliothèque : la voix est séparée de la musique et du bruit. L’original est conservé et peut être rétabli.",
+        "Pour un souffle ou un bourdonnement constant, utilisez « {{denoise}} » à la force la plus douce qui suffit : la parole doit rester vivante.",
+        "Une référence faible donne des clones faibles : « {{level}} » la ramène à −20 LUFS."
+      ]
+    },
+    "piece": {
+      "title": "Choisissez le meilleur extrait",
+      "points": [
+        "Un moteur prend environ 5 à 12 secondes de parole propre d’une seule personne. Une référence plus longue ne clone pas mieux, et sous 3 secondes le clone est approximatif.",
+        "Appuyez sur « {{find}} » : le studio coupe la référence aux pauses entre les mots et note chaque extrait selon sa durée, le bruit, l’écrêtage et la plus longue pause. Prenez celui marqué « {{best}} ».",
+        "Pour choisir l’extrait vous-même, utilisez « {{trim}} »."
+      ]
+    },
+    "text": {
+      "title": "Rendez exact le texte de la référence",
+      "points": [
+        "Appuyez sur « {{transcribe}} » et relisez le résultat avec l’enregistrement, mot à mot.",
+        "Corrigez les lettres turques (ç, ğ, ı, İ, ö, ş, ü), les nombres et les abréviations pour que le texte dise ce qui est réellement dit.",
+        "Audio8 et Drama 3 ne clonent pas sans le texte ; Higgs Audio v3 clone plus fidèlement avec lui.",
+        "Pour reconnaître le turc, choisissez Nemotron 3.5 ou CrisperWhisper dans Modèles : Parakeet ne connaît pas le turc."
+      ]
+    },
+    "engine": {
+      "title": "Choisissez le moteur pour le turc",
+      "points": [
+        "Voici les moteurs de cet ordinateur, dans l’ordre où les essayer pour le turc. Les notes viennent des fiches des modèles.",
+        "Qwen3-TTS ne parle pas turc et Supertonic ne clone pas : un clone turc se fait donc avec Higgs Audio v3, Audio8 ou Drama 3."
+      ]
+    },
+    "try": {
+      "title": "Essayez et écoutez",
+      "points": [
+        "Créez un projet en turc et collez un paragraphe aux cas difficiles : ğ, ı, ş, un nombre, une date et un nom étranger.",
+        "Faites dire un bloc par deux moteurs avec « {{compare}} » : les variantes jouent sans nom, vous ne jugez donc que le son.",
+        "Un mot mal dit ? Corrigez-le dans le dictionnaire de prononciation au lieu de réécrire le texte.",
+        "Satisfait ? Enregistrez la voix avec sa langue, ses étiquettes et son consentement. « {{rotate}} » rend les prises plus variées."
+      ]
+    }
   }
 }

@@ -286,7 +286,7 @@
       "Falantes distinguidos numa gravação",
       "Vozes e reconhecimento na nuvem pelo OpenRouter e Google",
       "Um agente (MCP) opera o estúdio enquanto você assiste",
-      "Seis idiomas de interface"
+      "Sete idiomas de interface"
     ],
     "sectionsTitle": "Seções",
     "sections": [
@@ -2596,5 +2596,100 @@
     "what_test": "teste do microfone",
     "off": "Desligar o microfone",
     "offHint": "Desligar o microfone. Só a pessoa o liga, com um botão do estúdio; sem nenhuma janela do estúdio aberta ele desliga sozinho."
+  },
+  "turkish": {
+    "title": "Que modelos escolher para o turco",
+    "hint": "A locução e a clonagem em turco dependem do motor. A lista é lida dos motores instalados aqui; as classificações vêm das fichas dos próprios modelos, e nenhuma mede quão agradável soa o seu turco.",
+    "asrTitle": "Reconhecimento: o texto de referência e Listening",
+    "asrPoints": [
+      "O Parakeet não conhece o turco. Para gravações em turco, escolha Nemotron 3.5 ou CrisperWhisper.",
+      "Com o idioma em Auto, o estúdio detecta o idioma e envia a gravação a um reconhecedor que o conhece.",
+      "Revise você mesmo o texto reconhecido: as letras turcas (ç, ğ, ı, İ, ö, ş, ü) e os números são onde os reconhecedores erram."
+    ],
+    "compare": "Só o seu ouvido diz qual turco soa melhor: locute um mesmo parágrafo em turco com dois motores e use “{{compare}}”.",
+    "fit_best": "recomendado para turco",
+    "fit_good": "fala turco",
+    "fit_fast": "fala turco, rápido",
+    "fit_untested": "turco não confirmado — experimente",
+    "fit_none": "não fala turco",
+    "fit_cloud": "conforme o modelo na nuvem",
+    "needsText": "o clone exige o texto exato da referência",
+    "helpsText": "o clone fica mais fiel com o texto da referência",
+    "noClone": "não clona; vozes próprias: {{n}}",
+    "why": {
+      "higgs": "A ficha do modelo inclui o turco entre os idiomas que ele locuta com qualidade de produção. Clona uma voz e aceita marcações de emoção e de som.",
+      "audio8": "Um clonador pequeno e rápido. O turco está na lista de 23 idiomas, mas a ficha diz que a qualidade varia conforme o idioma: experimente com a sua própria voz.",
+      "supertonic": "Muito rápido, com dez vozes prontas. O turco está na lista de 31 idiomas; não clona vozes.",
+      "drama3": "Um motor forte, mas a ficha não cita idiomas, então o turco não está confirmado: experimente com o seu próprio texto antes de confiar nele.",
+      "qwen3-tts": "Fala dez idiomas e o turco não é um deles: escolha outro motor para o turco."
+    }
+  },
+  "tour": {
+    "title": "Tour de clonagem de voz",
+    "open": "Tour de clonagem",
+    "hint": "Sete passos para o melhor clone de uma voz: uma referência limpa, o melhor trecho dela, o texto exato e um motor que fale o seu idioma.",
+    "step": "Passo {{n}} de {{total}}",
+    "back": "Voltar",
+    "next": "Avançar",
+    "done": "Concluir",
+    "close": "Fechar o tour",
+    "openVoices": "Abrir a biblioteca de vozes",
+    "openModels": "Abrir Modelos",
+    "consent": {
+      "title": "Clone uma voz só com permissão",
+      "points": [
+        "Clone a sua própria voz ou a de quem concordou com isso. Uma fala com voz usada sem permissão é facilmente confundida com falsificação.",
+        "Preencha “{{consent}}” na ficha da voz: “{{own}}” ou “{{permitted}}”. Isso fica guardado junto com a voz."
+      ]
+    },
+    "source": {
+      "title": "Grave uma referência limpa",
+      "points": [
+        "Uma sala silenciosa, uma só pessoa, o microfone perto da boca; sem música, sem eco e sem outras vozes.",
+        "Leia com calma qualquer texto por 10 a 20 segundos. O clone herda o ritmo, o humor e o sotaque da referência, então leia no idioma em que o clone vai falar e no tom que você quer dele.",
+        "Já tem uma gravação? Adicione um WAV, FLAC ou MP3. Gravações de telefone ou muito comprimidas clonam pior."
+      ]
+    },
+    "clean": {
+      "title": "Limpe, mas sem exagero",
+      "points": [
+        "Deixe “{{clean}}” ligado na biblioteca: a voz é separada da música e do ruído. O original é guardado e pode ser restaurado.",
+        "Para um chiado ou zumbido constante, use “{{denoise}}” na força mais suave que resolva: a fala precisa continuar viva.",
+        "Uma referência baixa dá clones baixos: “{{level}}” a leva a −20 LUFS."
+      ]
+    },
+    "piece": {
+      "title": "Escolha o melhor trecho",
+      "points": [
+        "Um motor usa cerca de 5 a 12 segundos de fala limpa de uma só pessoa. Uma referência mais longa não clona melhor, e com menos de 3 segundos o clone sai tosco.",
+        "Pressione “{{find}}”: o estúdio corta a referência nas pausas entre as palavras e avalia cada trecho por duração, ruído, clipping e maior pausa. Fique com o marcado como “{{best}}”.",
+        "Para escolher o trecho você mesmo, use “{{trim}}”."
+      ]
+    },
+    "text": {
+      "title": "Deixe o texto da referência exato",
+      "points": [
+        "Pressione “{{transcribe}}” e confira o resultado com a gravação, palavra por palavra.",
+        "Corrija as letras turcas (ç, ğ, ı, İ, ö, ş, ü), os números e as abreviaturas para que o texto diga o que realmente é dito.",
+        "Audio8 e Drama 3 não clonam sem o texto; o Higgs Audio v3 clona mais fiel com ele.",
+        "Para reconhecer turco, escolha Nemotron 3.5 ou CrisperWhisper em Modelos: o Parakeet não conhece o turco."
+      ]
+    },
+    "engine": {
+      "title": "Escolha o motor para o turco",
+      "points": [
+        "Estes são os motores deste computador, na ordem em que vale testá-los para o turco. As classificações vêm das fichas dos modelos.",
+        "O Qwen3-TTS não fala turco e o Supertonic não clona, então um clone em turco é Higgs Audio v3, Audio8 ou Drama 3."
+      ]
+    },
+    "try": {
+      "title": "Teste e escute",
+      "points": [
+        "Crie um projeto em turco e cole um parágrafo com casos difíceis: ğ, ı, ş, um número, uma data e um nome estrangeiro.",
+        "Locute um bloco com dois motores usando “{{compare}}”: as variantes tocam sem nome, então você julga só o som.",
+        "Uma palavra dita errado? Corrija no dicionário de pronúncia em vez de reescrever o texto.",
+        "Gostou? Salve a voz com idioma, etiquetas e consentimento. “{{rotate}}” faz as tomadas variarem mais."
+      ]
+    }
   }
 }

@@ -61,8 +61,8 @@ pub(super) fn tools() -> Vec<Tool> {
         },
         Tool {
             name: "studio_language_set",
-            description: "The language the studio speaks in its messages and errors (the window sets it to the one it is shown in): en, ru, es, fr, pt or zh.",
-            schema: || object(json!({ "lang": { "type": "string", "enum": ["en", "ru", "es", "fr", "pt", "zh"] } }), &["lang"]),
+            description: "The language the studio speaks in its messages and errors (the window sets it to the one it is shown in): en, ru, es, fr, pt, zh or tr.",
+            schema: || object(json!({ "lang": { "type": "string", "enum": ["en", "ru", "es", "fr", "pt", "zh", "tr"] } }), &["lang"]),
             call: |args| send(Method::PUT, "/settings/ui-lang".into(), json!({ "lang": text(args, "lang")? })),
         },
         Tool {

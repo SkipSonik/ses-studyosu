@@ -8,7 +8,8 @@ import { errorText } from "../../lib/voices";
 import { PROJECTS_CHANGED, useChanged } from "../../lib/mcpBridge";
 import { named } from "../../lib/a11y";
 import VoicePicker from "./VoicePicker";
-import { LANG_CHOICES } from "./langs";
+import { defaultContentLang, LANG_CHOICES } from "./langs";
+import { advisedForTurkish, turkishFit } from "../../lib/turkish";
 import { useEngines } from "../../lib/engines";
 import { api } from "../../lib/api";
 import { CLOUD_ENGINE_NAMES, askCloud } from "../../lib/cloudConsent";
@@ -59,7 +60,14 @@ export default function ProjectsHome({ onOpen }: { onOpen: (pid: string) => void
   const [voice, setVoice] = useState<string | null>(null);
   const [engine, setEngine] = useState("higgs");
   const engines = useEngines();
-  const [lang, setLang] = useState("auto");
+  const [lang, setLang] = useState(() => defaultContentLang(i18n.language));
+  const chooseLang = (next: string) => {
+    setLang(next);
+    const current = engines?.find((e) => e.id === engine);
+    if (next !== "tr" || !engines || !current || turkishFit(current) !== "none") return;
+    const advised = advisedForTurkish(engines);
+    if (advised) { setEngine(advised.id); setVoice(null); }
+  };
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [projects, setProjects] = useState<ProjectCard[] | null>(null);
@@ -202,7 +210,10 @@ export default function ProjectsHome({ onOpen }: { onOpen: (pid: string) => void
                 <label className="text-[11px] text-[var(--color-muted)] space-y-1">
                   <span className="block">{t("speech.engine")} <Hint text={t("hint.engine")} /></span>
                   <select value={engine} onChange={(e) => { setEngine(e.target.value); setVoice(null); }} className={pick}>
-                    {engines?.map((e) => <option key={e.id} value={e.id} disabled={!!e.unavailable} title={e.unavailable ?? undefined}>{e.name}</option>)}
+                    {engines?.map((e) => {
+                      const fit = lang === "tr" ? turkishFit(e) : null;
+                      return <option key={e.id} value={e.id} disabled={!!e.unavailable || fit === "none"} title={e.unavailable ?? undefined}>{e.name}{fit ? ` — ${t(`turkish.fit_${fit}`)}` : ""}</option>;
+                    })}
                   </select>
                 </label>
                 <label className="text-[11px] text-[var(--color-muted)] space-y-1">
@@ -214,7 +225,7 @@ export default function ProjectsHome({ onOpen }: { onOpen: (pid: string) => void
                 </label>
                 <label className="text-[11px] text-[var(--color-muted)] space-y-1">
                   <span className="block">{t("speech.lang")} <Hint text={t("hint.lang")} /></span>
-                  <select value={lang} onChange={(e) => setLang(e.target.value)} className={pick}>
+                  <select value={lang} onChange={(e) => chooseLang(e.target.value)} className={pick}>
                     {LANG_CHOICES.map((l) => <option key={l} value={l}>{l === "auto" ? t("speech.langAuto") : l.toUpperCase()}</option>)}
                   </select>
                 </label>

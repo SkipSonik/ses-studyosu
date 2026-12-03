@@ -1,0 +1,90 @@
+name: Windows installer
+
+# Builds the unsigned NSIS setup (Speech-Studio setup .exe) on a GitHub Windows runner.
+# Run it from Actions → "Windows installer" → Run workflow; the setup is the artifact.
+on:
+  workflow_dispatch:
+  push:
+    branches: [turkce-arayuz]
+    paths: ['.github/workflows/build-windows-installer.yml']
+
+permissions:
+  contents: write
+
+jobs:
+  setup:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          toolchain: stable-x86_64-pc-windows-msvc
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: |
+            . -> target
+            desktop/src-tauri -> target
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - name: Build frontend
+        working-directory: frontend
+        run: |
+          npm ci
+          npm run build
+      - name: Stage the bundle
+        shell: pwsh
+        run: |
+          $stage = "desktop/src-tauri/staging"
+          New-Item -ItemType Directory -Force "$stage/models/higgs-engine" | Out-Null
+          Copy-Item frontend/dist "$stage/frontend/dist" -Recurse
+          $vs = & "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe" -latest -products * -property installationPath
+          $redist = Get-ChildItem "$vs\VC\Redist\MSVC" -Directory | Where-Object { $_.Name -match '^\d' } | Sort-Object Name -Descending | Select-Object -First 1
+          $dlls = 'MSVCP140.dll','MSVCP140_1.dll','VCOMP140.DLL','VCRUNTIME140.dll','VCRUNTIME140_1.dll'
+          foreach ($d in $dlls) {
+            $f = Get-ChildItem "$($redist.FullName)\x64" -Recurse -Filter $d | Select-Object -First 1
+            if (-not $f) { throw "$d not found under $($redist.FullName)" }
+            Copy-Item $f.FullName "$stage/models/higgs-engine"
+          }
+          Get-ChildItem "$stage/models/higgs-engine"
+      - name: Bundle config without the updater signature
+        shell: pwsh
+        run: |
+          @'
+          {
+            "build": { "beforeBundleCommand": "" },
+            "bundle": {
+              "active": true,
+              "createUpdaterArtifacts": false,
+              "targets": ["nsis"],
+              "resources": {
+                "staging/frontend/dist": "frontend/dist",
+                "staging/models/higgs-engine": "models/higgs-engine"
+              }
+            }
+          }
+          '@ | Set-Content desktop/src-tauri/tauri.ci.conf.json -Encoding utf8
+      - name: Build the setup
+        working-directory: desktop
+        run: |
+          npm ci
+          npm exec tauri build -- --config src-tauri/tauri.ci.conf.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Speech-Studio-Turkce-setup
+          path: "**/release/bundle/nsis/*.exe"
+          if-no-files-found: error
+      - name: Publish the setup as a release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          src=$(find . -path '*release/bundle/nsis/*' -name '*_x64-setup.exe' | head -1)
+          [ -n "$src" ] || { echo "setup not found"; exit 1; }
+          f="Speech.Studio_0.5.1_Turkce_x64-setup.exe"
+          cp "$src" "$f"
+          gh release create "turkce-v0.5.1-${{ github.run_number }}" "$f" --prerelease \
+            --title "Speech Studio 0.5.1 — Türkçe (kurulum dosyası)" \
+            --notes "Türkçe arayüzlü, imzasız Windows kurulum dosyası. Otomatik güncelleme anahtarı özgün projeye aittir."

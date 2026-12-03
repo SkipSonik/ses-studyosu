@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { AudioLines, Bot, ChevronDown, Ear, HelpCircle, Loader2, MoreHorizontal, Plus, Radio, ScrollText, Settings, Users, type LucideIcon } from "lucide-react";
 import { LANGS, setLang, type Lang } from "../../lib/i18n";
-import { OPEN_HELP_EVENT, OPEN_SETTINGS_EVENT, SETTINGS_SECTIONS } from "../../lib/settingsNav";
+import { OPEN_HELP_EVENT, OPEN_SETTINGS_EVENT, OPEN_TOUR_EVENT, OPEN_VOICES_EVENT, SETTINGS_SECTIONS } from "../../lib/settingsNav";
 import { JOURNAL_CHANGED, bridgeError, takeArgs, textArg, useBridgeCommand, useChanged } from "../../lib/mcpBridge";
 import { errorText } from "../../lib/voices";
 import { useCommands, type Command } from "../../lib/commands";
@@ -19,6 +19,7 @@ import CloudProviders from "../cloud/CloudProviders";
 import ModelsSection from "../setup/ModelsSection";
 import PresetsSection from "../setup/PresetsSection";
 import HelpModal from "./HelpModal";
+import CloneTour from "../tour/CloneTour";
 import MicIndicator from "./MicIndicator";
 import VoiceLibrary from "../voices/VoiceLibrary";
 import AssistantPanel from "../AssistantPanel";
@@ -190,6 +191,7 @@ export default function TopBar() {
   const [settings, setSettings] = useState<{ target: string; request: number } | null>(null);
   const [help, setHelp] = useState(false);
   const [voices, setVoices] = useState(false);
+  const [tour, setTour] = useState(false);
   const setOverlay = useStore((s) => s.setOverlay);
   const settingsOpen = settings !== null;
   useEffect(() => { setOverlay(settingsOpen ? "settings" : voices ? "library" : null); }, [settingsOpen, voices, setOverlay]);
@@ -198,11 +200,17 @@ export default function TopBar() {
   useEffect(() => {
     const open = (e: Event) => setSettings(settingsRequest((e as CustomEvent<string>).detail));
     const openHelp = () => setHelp(true);
+    const openTour = () => setTour(true);
+    const openVoices = () => setVoices(true);
     window.addEventListener(OPEN_SETTINGS_EVENT, open);
     window.addEventListener(OPEN_HELP_EVENT, openHelp);
+    window.addEventListener(OPEN_TOUR_EVENT, openTour);
+    window.addEventListener(OPEN_VOICES_EVENT, openVoices);
     return () => {
       window.removeEventListener(OPEN_SETTINGS_EVENT, open);
       window.removeEventListener(OPEN_HELP_EVENT, openHelp);
+      window.removeEventListener(OPEN_TOUR_EVENT, openTour);
+      window.removeEventListener(OPEN_VOICES_EVENT, openVoices);
     };
   }, []);
   useBridgeCommand("open_settings", (args) => {
@@ -227,6 +235,7 @@ export default function TopBar() {
       { id: "assistant", label: t("chat.title"), group, run: () => setAssistant((open) => !open) },
     ] : []),
     { id: "help", label: t("help.title"), group, run: () => setHelp(true) },
+    { id: "tour", label: t("tour.title"), group, run: () => setTour(true) },
     { id: "simple", label: simple ? t("simple.turnOff") : t("simple.turnOn"), group, run: () => setSimpleMode(!simple) },
     ...SETTINGS_SECTIONS.map((section): Command => ({ id: `settings-${section}`, label: `${t("prefs.title")}: ${t(`prefs.sections.${section}`)}`, group, run: () => openSettingsAt(section) })),
   ]);
@@ -270,6 +279,7 @@ export default function TopBar() {
       </div>
       {help && <HelpModal onClose={() => setHelp(false)} />}
       {voices && <VoiceLibrary onClose={() => setVoices(false)} />}
+      {tour && <CloneTour onClose={() => setTour(false)} />}
       {assistant && <AssistantPanel onClose={() => setAssistant(false)} />}
       {settings !== null && (
         <SettingsModal target={settings.target} request={settings.request} onClose={() => setSettings(null)}
